@@ -1,17 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useSyncExternalStore } from "react";
 
-export default function useResize(mobileBreakpoint: number): { isMobile: boolean, width: number } {
+function subscribe(onChange: () => void) {
+  window.addEventListener("resize", onChange);
+  return () => window.removeEventListener("resize", onChange);
+}
 
-    const [width, setWidth] = useState(0);
-    const isMobile = width != 0 && width < mobileBreakpoint;
+export default function useResize(mobileBreakpoint: number) {
+  const width = useSyncExternalStore(
+    subscribe,
+    () => window.innerWidth,
+    () => 0
+  );
 
-    useEffect(() => {
-        setWidth(window.innerWidth);
-        const handleWindowResize = () => setWidth(window.innerWidth);
-        window.addEventListener("resize", handleWindowResize);
-        // Return a function from the effect that removes the event listener
-        return () => window.removeEventListener("resize", handleWindowResize);
-      }, []);
-
-    return { isMobile, width };
+  return { isMobile: width !== 0 && width < mobileBreakpoint, width };
 }

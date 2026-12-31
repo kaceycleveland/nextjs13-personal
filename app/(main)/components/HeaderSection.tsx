@@ -9,7 +9,7 @@ export default function HeaderSection() {
 
   return (
     <motion.div 
-      className="prose bg-gradient-to-b p-4 md:p-12 from-slate-200/20 dark:from-slate-800/20 to-transparent backdrop-blur-sm rounded-2xl border border-white/20 dark:border-slate-700/30 shadow-xl prose-lg prose-slate max-w-2xl text-left dark:prose-invert md:prose-xl prose-h1:mb-1 prose-h2:my-1 prose-p:mt-1"
+      className="prose prose-lg prose-slate max-w-2xl rounded-2xl border border-white/20 bg-gradient-to-b from-slate-200/20 to-transparent p-4 text-left shadow-xl backdrop-blur-sm dark:prose-invert md:prose-xl prose-h1:mb-1 prose-h2:my-1 prose-p:mt-1 dark:border-slate-700/30 dark:from-slate-800/20 md:p-12"
       style={{
         y: headerY,
         scale: headerScale,

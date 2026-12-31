@@ -1,5 +1,5 @@
 import { getPostsSummary } from "utils/sanity.client";
-import PostEntryCard from "app/(main)/components/PostEntryCard";
+import PostEntryCard from "../components/PostEntryCard";
 
 export default async function PostPage() {
   const posts = await getPostsSummary();

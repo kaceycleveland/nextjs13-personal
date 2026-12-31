@@ -270,7 +270,7 @@ export default function FloatingParticles({
         cancelAnimationFrame(animationRef.current);
       }
     };
-  }, []);
+  }, [canvasOpacity]);
 
   return (
     <motion.canvas
