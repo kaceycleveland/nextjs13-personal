@@ -3,11 +3,11 @@ import * as fonts from "./components/fonts";
 import "../globals.css";
 import { ReactNode } from "react";
 import { ScrollToTop } from "./components/ScrollToTop";
-import { Analytics } from "@vercel/analytics/react";
+import { Analytics } from "@vercel/analytics/next";
 
 import { draftMode } from "next/headers";
 import { ThemeProvider } from "../components/theme-provider";
-import { VisualEditing } from "next-sanity";
+import { VisualEditing } from "next-sanity/visual-editing";
 import { SanityLive } from "../../sanity-lib/lib/live";
 
 interface RootLayoutProps {
@@ -17,8 +17,6 @@ interface RootLayoutProps {
 export default async function RootLayout({ children }: RootLayoutProps) {
   return (
     <html className="scroll-smooth" lang="en" suppressHydrationWarning>
-      <Analytics />
-      <ScrollToTop />
       <body
         className={`bg-gray-200 dark:bg-slate-900 ${fonts.roboto.variable} ${fonts.monoton.variable} font-sans`}
       >
@@ -38,6 +36,8 @@ export default async function RootLayout({ children }: RootLayoutProps) {
             </footer>
           </div>
         </ThemeProvider>
+        <Analytics />
+        <ScrollToTop />
         <SanityLive />
         {(await draftMode()).isEnabled && <VisualEditing />}
       </body>

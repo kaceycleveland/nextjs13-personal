@@ -8,14 +8,14 @@ export default async function Home() {
   const posts = await getPostsSummary();
 
   return (
-    <div className="flex h-full flex-col overflow-x-hidden overflow-y-hidden">
-      <div className="absolute inset-0 pt-16 overflow-hidden pointer-events-none">
-        <FloatingParticles className="w-full h-full" />
+    <div className="flex h-full flex-col overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden pt-16">
+        <FloatingParticles className="size-full" />
       </div>
       <div className="relative m-auto flex flex-col items-center justify-center px-4 py-20 text-center text-4xl sm:px-6 md:px-8 md:text-6xl">
         <HeaderSection />
       </div>
-      <div className="h-full w-full py-4">
+      <div className="size-full py-4">
         <div className="prose mx-auto my-4 text-center">
           <h2 className="text-slate-500 dark:text-slate-300">Recent Posts</h2>
         </div>

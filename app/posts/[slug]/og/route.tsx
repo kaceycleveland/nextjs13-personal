@@ -1,18 +1,17 @@
-import { ImageResponse } from "@vercel/og";
+import { ImageResponse } from "next/og";
 import { getPostBySlug, imageUrlBuilder } from "utils/sanity.client";
 import { formatDate } from "utils/utils";
-
-export const runtime = "edge";
 
 export async function GET(
   request: Request,
   props: { params: Promise<{ slug: string }> }
 ) {
-  const params = await props.params;
-  const slug = params.slug;
-  const post = await getPostBySlug(slug!);
+  const { slug } = await props.params;
+  const { data } = await getPostBySlug(slug);
+  const post = data[0];
+  if (!post?.image) return new Response(null, { status: 404 });
 
-  const { title, tags, description, image, creationDate } = post.data[0];
+  const { title, tags, description, image, creationDate } = post;
 
   return new ImageResponse(
     (
@@ -30,12 +29,12 @@ export async function GET(
         <div tw="flex w-full h-full bg-slate-100 border-solid border-8 border-teal-500 p-8 items-center">
           <div tw="flex w-full items-center bg-white px-8 py-12">
             <div tw="flex w-1/4 justify-center">
-              {/* eslint-disable-next-line */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 tw="w-50 h-50"
                 alt=""
                 src={imageUrlBuilder
-                  .image(image!)
+                  .image(image)
                   .width(200)
                   .height(200)
                   .toString()}

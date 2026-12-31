@@ -2,21 +2,23 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 ## Getting Started
 
-First, run the development server:
+Use Node.js 24.15+ on the 24.x line and the pnpm version pinned in package.json.
+
+Create a local `.env.local` with `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `SANITY_API_READ_TOKEN` and `BASE_URL`. Set `NEXT_PUBLIC_SANITY_API_VERSION` to override the default. Use a read-only viewer token for draft previews.
 
 ```bash
-npm run dev
-# or
-yarn dev
+corepack pnpm install --frozen-lockfile
+corepack pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [the site](http://localhost:3000) or [Sanity Studio](http://localhost:3000/studio). Development and production builds regenerate the Sanity schema and query types.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+Run both checks before deploying. Next.js 16 no longer runs ESLint during the production build.
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
-
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+```bash
+corepack pnpm lint
+corepack pnpm build
+```
 
 ## Learn More
 

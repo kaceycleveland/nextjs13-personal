@@ -21,7 +21,7 @@ The `typegen` command extracts Sanity schema and generates TypeScript types - it
 This is a **Next.js 13+ blog application** using the App Router with Sanity CMS integration:
 
 ### Key Technologies
-- **Next.js 15.3.4** with App Router (`app/` directory)
+- **Next.js 16.5.3** with App Router (`app/` directory)
 - **Sanity CMS** for content management with live preview
 - **TypeScript** for type safety
 - **Tailwind CSS** for styling
@@ -52,7 +52,7 @@ utils/                   # Utility functions
 
 ### Content Management
 - Blog posts are managed via **Sanity Studio** accessible at `/studio`
-- **Draft mode** for previewing unpublished content via `/api/draft`
+- **Draft mode** for previewing unpublished content via `/api/draft-mode/enable`
 - **Portable Text** for rich content with custom components (images, code blocks)
 - Content schema defined in `sanity-lib/schemaTypes/post.ts`
 
@@ -67,8 +67,8 @@ utils/                   # Utility functions
 ```
 NEXT_PUBLIC_SANITY_PROJECT_ID
 NEXT_PUBLIC_SANITY_DATASET  
-NEXT_PUBLIC_SANITY_API_VERSION
-NEXT_PUBLIC_SANITY_SECRET_TOKEN
+NEXT_PUBLIC_SANITY_API_VERSION (optional)
+BASE_URL
 SANITY_API_READ_TOKEN
 ```
 

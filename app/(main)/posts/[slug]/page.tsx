@@ -27,8 +27,7 @@ export async function generateMetadata(
     };
   }
 
-  const postResult = await getPostBySlug(slug, isEnabled);
-  console.log("postResult", postResult);
+  const postResult = await getPostBySlug(slug);
   if (!postResult.data || !postResult.data.length) {
     notFound();
   }
@@ -69,12 +68,11 @@ export async function generateStaticParams() {
 export default async function PostPage(props: PostPageProps) {
   const params = await props.params;
   const { slug } = params;
-  const { isEnabled } = await draftMode();
   if (!slug) {
     notFound();
   }
 
-  const postResult = await getPostBySlug(slug, isEnabled);
+  const postResult = await getPostBySlug(slug);
   if (!postResult.data || !postResult.data.length) {
     notFound();
   }
