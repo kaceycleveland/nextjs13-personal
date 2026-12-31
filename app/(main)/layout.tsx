@@ -26,7 +26,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
           enableSystem
           disableTransitionOnChange
         >
-          <div className={"flex h-screen flex-col justify-between"}>
+          <div className="flex min-h-screen flex-col justify-between">
             <NavItemMenu />
             <main className="mx-auto w-full flex-1 pt-28">{children}</main>
             <footer className="bg-gray-300 text-center backdrop-blur-lg backdrop-opacity-50 dark:bg-slate-800 lg:text-left">
